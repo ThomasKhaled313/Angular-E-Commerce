@@ -1,0 +1,25 @@
+<div class="mt-5">
+  <div class="my-2 w-25">
+    <app-select
+      [data]="cats"
+      [title]="title"
+      (selectedValue)="getSelectedCategory($event)"
+    ></app-select>
+  </div>
+  @if (!loading) {
+  <div class="row">
+    @for (item of products; track $index) {
+    <div class="col-md-3 col-sm-12 col">
+      <app-product
+        [data]="item"
+        (item)="addToCart($event)"
+      ></app-product>
+    </div>
+    }
+  </div>
+  }@else {
+  <div class="text-center w-100">
+    <app-spinner></app-spinner>
+  </div>
+  }
+</div>
